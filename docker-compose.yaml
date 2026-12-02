@@ -10,8 +10,7 @@ services:
     shm_size: '16g'
     volumes:
       - ./speech_server:/app
-    ports:
-      - "${PORT}:${PORT}"
+    network_mode: host
     stdin_open: true
     tty: true
     deploy:
