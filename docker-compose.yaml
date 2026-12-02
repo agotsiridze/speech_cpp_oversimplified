@@ -1,0 +1,23 @@
+services:
+  speech_server:
+    build:
+      context: ./speech_server
+      args:
+        CUDA_VERSION: ${CUDA_VERSION}
+        PORT: ${PORT}
+    container_name: speech_server
+    env_file: ".env"
+    shm_size: '16g'
+    volumes:
+      - ./speech_server:/app
+    ports:
+      - "${PORT}:${PORT}"
+    stdin_open: true
+    tty: true
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
